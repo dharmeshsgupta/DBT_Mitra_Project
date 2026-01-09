@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col gap-10 py-10 px-4 min-h-screen animate-stagger">
+    
+    <div class="flex flex-col gap-4 text-center items-center animate-slide-down">
+        <h1 class="text-4xl font-black leading-tight tracking-tight md:text-5xl max-w-3xl">
+            Frequently Asked Questions
+        </h1>
+        <h2 class="text-base font-normal text-neutral-gray dark:text-neutral-gray-light max-w-2xl md:text-lg">
+            Have questions? We have answers. Logged in as: <span class="font-bold text-primary">{{ user.username|default:"Guest" }}</span>
+        </h2>
+    </div>
+
+    <div class="max-w-4xl mx-auto w-full flex flex-col gap-6">
+        <h2 class="text-2xl font-bold text-text-light dark:text-text-dark border-b-2 border-primary w-fit pb-2">Featured FAQ</h2>
+        
+        <div class="flex flex-col gap-3 p-6 rounded-xl border border-neutral-gray-light/50 bg-white dark:bg-background-dark/50 dark:border-neutral-gray/50 shadow-sm card-hover animate-slide-up">
+            <h3 class="text-lg font-bold text-text-light dark:text-text-dark">Q: My bank says my Aadhaar is linked, but I'm not getting my scholarship. Why?</h3>
+            <p class="text-neutral-gray dark:text-neutral-gray-light text-sm leading-relaxed">
+                This is the most common problem! Your bank is talking about <strong>"Linking"</strong> (for e-KYC). To receive payments, your account must be <strong>"Seeded"</strong> on the NPCI mapper. Use our tool to check your "Seeded" status.
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-3 p-6 rounded-xl border border-neutral-gray-light/50 bg-white dark:bg-background-dark/50 dark:border-neutral-gray/50 shadow-sm card-hover animate-slide-up">
+            <h3 class="text-lg font-bold text-text-light dark:text-text-dark">Q: Can I have multiple accounts "Seeded"?</h3>
+            <p class="text-neutral-gray dark:text-neutral-gray-light text-sm leading-relaxed">
+                No. You can only have <strong>one</strong> bank account "Seeded" for receiving DBT payments at any given time.
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-3 p-6 rounded-xl border border-neutral-gray-light/50 bg-white dark:bg-background-dark/50 dark:border-neutral-gray/50 shadow-sm card-hover animate-slide-up">
+            <h3 class="text-lg font-bold text-text-light dark:text-text-dark">Q: How do I change my "Seeded" account?</h3>
+            <p class="text-neutral-gray dark:text-neutral-gray-light text-sm leading-relaxed">
+                Visit the bank branch of the account you <strong>want</strong> to receive payments in. Ask them for the "Aadhaar Seeding / NPCI Mapper" form.
+            </p>
+        </div>
+    </div>
+
+    <hr class="max-w-4xl mx-auto w-full border-neutral-gray-light/50 dark:border-neutral-gray/50">
+
+    <div class="max-w-4xl mx-auto w-full animate-stagger">
+        <h2 class="text-2xl font-bold text-text-light dark:text-text-dark mb-6">Community Q&A</h2>
+        {% if user.is_authenticated %}
+        <form method="POST" class="bg-white dark:bg-background-dark/50 p-6 rounded-2xl border border-primary/20 dark:border-neutral-gray/50 shadow-sm card-hover mb-8 animate-slide-up">
+            {% csrf_token %}
+            <textarea name="question_text" required placeholder="Ask your question here..." 
+                class="w-full p-4 rounded-xl border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary outline-none transition-all resize-none" rows="3"></textarea>
+            <button type="submit" name="ask_question" class="mt-4 bg-primary text-white px-6 py-2.5 rounded-lg font-bold hover:bg-primary/90 transition-all shadow-sm">
+                Ask the Community
+            </button>
+        </form>
+        {% else %}
+        <div class="bg-neutral-gray/5 dark:bg-neutral-gray/10 p-6 rounded-2xl text-center border border-dashed border-neutral-gray-light/50 dark:border-neutral-gray/50 mb-8">
+            <p class="text-neutral-gray dark:text-neutral-gray-light">Want to ask a question? <a href="{% url 'login' %}" class="underline font-bold text-primary hover:text-primary/90">Login to your account</a></p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="max-w-4xl mx-auto w-full flex flex-col gap-8 pb-20 animate-stagger">
+        {% for question in questions %}
+        <div class="flex flex-col gap-4 p-6 rounded-2xl border border-neutral-gray-light/50 bg-white dark:bg-background-dark/50 dark:border-neutral-gray/50 shadow-sm card-hover">
+            
+            <div class="flex justify-between items-start gap-4">
+                <div class="flex flex-col gap-2 flex-1">
+                    <span class="text-xs font-bold text-primary uppercase tracking-widest">{{ question.user.username }} asked:</span>
+                    <h3 class="text-lg font-bold text-text-light dark:text-text-dark">{{ question.text }}</h3>
+                    <span class="text-[10px] text-neutral-gray dark:text-neutral-gray-light">{{ question.created_at|timesince }} ago</span>
+                </div>
+
+                <div class="flex gap-2 items-center">
+                    <a href="{% url 'toggle_like' question.id %}" class="flex items-center gap-2 px-4 py-2 rounded-lg border transition-all hover:shadow-md {% if user in question.likes.all %}bg-primary text-white border-primary{% else %}border-neutral-gray-light dark:border-neutral-gray/50 text-neutral-gray dark:text-neutral-gray-light hover:border-primary{% endif %}">
+                        <span class="text-lg">👍</span>
+                        <span class="font-bold text-sm">{{ question.total_likes }}</span>
+                    </a>
+                    
+                    {% if user.is_authenticated %}
+                        {% if user == question.user or user.is_staff %}
+                        <a href="{% url 'delete_question' question.id %}" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-red-300 text-red-600 hover:bg-red-50 transition-all text-sm font-bold" title="Delete this question">
+                            🗑️
+                        </a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="h-px bg-neutral-gray-light/20 dark:bg-neutral-gray/20 w-full"></div>
+
+            <div class="flex flex-col gap-4 pl-4 border-l-2 border-primary/20">
+                {% for reply in question.replies.all %}
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-sm text-neutral-gray dark:text-neutral-gray-light leading-relaxed">
+                            <span class="font-bold text-text-light dark:text-text-dark">{{ reply.user.username }}:</span> {{ reply.text }}
+                        </p>
+                        {% if user.is_authenticated %}
+                            {% if user == reply.user or user.is_staff %}
+                            <a href="{% url 'delete_reply' reply.id %}" class="text-red-600 hover:text-red-700 text-lg" title="Delete this reply">
+                                🗑️
+                            </a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                    <span class="text-[10px] text-neutral-gray/60 dark:text-neutral-gray-light/60">{{ reply.created_at|timesince }} ago</span>
+                </div>
+                {% empty %}
+                <p class="text-sm italic text-neutral-gray/60 dark:text-neutral-gray-light/60">No replies yet. Be the first to respond!</p>
+                {% endfor %}
+            </div>
+
+            {% if user.is_authenticated %}
+            <form method="POST" class="mt-4 flex gap-3">
+                {% csrf_token %}
+                <input type="hidden" name="question_id" value="{{ question.id }}">
+                <input type="text" name="reply_text" required placeholder="Write a helpful reply..." 
+                    class="flex-1 bg-background-light dark:bg-background-dark border border-neutral-gray-light dark:border-neutral-gray/50 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-primary outline-none transition-all">
+                <button type="submit" name="post_reply" class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-bold hover:bg-primary/90 transition-all">
+                    Reply
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="text-center text-neutral-500">No questions yet. Be the first to ask!</p>
+        {% endfor %}
+
+        <!-- Pagination Controls for Community Q&A -->
+        {% if page_obj.has_other_pages %}
+        <div class="mt-8 flex justify-center gap-2">
+            {% if page_obj.has_previous %}
+                <a href="?page=1" class="px-3 py-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200">« First</a>
+                <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200">‹ Prev</a>
+            {% endif %}
+
+            <div class="flex gap-1">
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <span class="px-3 py-2 bg-blue-600 text-white rounded">{{ num }}</span>
+                    {% elif num > page_obj.number|add:'-2' and num < page_obj.number|add:'3' %}
+                        <a href="?page={{ num }}" class="px-3 py-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200">Next ›</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200">Last »</a>
+            {% endif %}
+        </div>
+        
+        <div class="text-center text-sm text-neutral-500">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} ({{ page_obj.paginator.count }} total questions)
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

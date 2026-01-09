@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 px-4">
+    <h1 class="text-3xl font-black mb-6">Debug: Media Configuration</h1>
+    
+    <div class="bg-white p-6 rounded-xl shadow border mb-6">
+        <h2 class="text-2xl font-bold mb-4">Media Settings</h2>
+        <ul class="space-y-2 font-mono text-sm bg-gray-100 p-4 rounded">
+            <li><strong>MEDIA_URL:</strong> {{ media_url }}</li>
+            <li><strong>MEDIA_ROOT:</strong> {{ media_root }}</li>
+            <li><strong>DEBUG:</strong> {{ debug }}</li>
+            <li><strong>Media Root Exists:</strong> {{ media_root_exists }}</li>
+            <li><strong>Media Root Writable:</strong> {{ media_root_writable }}</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow border mb-6">
+        <h2 class="text-2xl font-bold mb-4">Uploaded Posts ({{ posts_count }})</h2>
+        {% if posts %}
+            <div class="space-y-4">
+                {% for post in posts %}
+                <div class="border p-4 rounded">
+                    <h3 class="font-bold">{{ post.title }} (ID: {{ post.pk }})</h3>
+                    <p class="text-sm text-gray-600">Type: {{ post.get_content_type_display }}</p>
+                    <p class="text-sm text-gray-600">Author: {{ post.author.username }}</p>
+                    
+                    {% if post.thumbnail %}
+                    <p class="text-sm"><strong>Thumbnail:</strong> {{ post.thumbnail.name }}</p>
+                    <p class="text-sm text-blue-600"><strong>URL:</strong> <a href="{{ post.thumbnail.url }}" target="_blank">{{ post.thumbnail.url }}</a></p>
+                    {% endif %}
+                    
+                    {% if post.image_file %}
+                    <p class="text-sm"><strong>Image:</strong> {{ post.image_file.name }}</p>
+                    <p class="text-sm text-blue-600"><strong>URL:</strong> <a href="{{ post.image_file.url }}" target="_blank">{{ post.image_file.url }}</a></p>
+                    {% endif %}
+                    
+                    {% if post.video_file %}
+                    <p class="text-sm"><strong>Video:</strong> {{ post.video_file.name }}</p>
+                    <p class="text-sm text-blue-600"><strong>URL:</strong> <a href="{{ post.video_file.url }}" target="_blank">{{ post.video_file.url }}</a></p>
+                    <p class="text-sm">
+                        <strong>File Size:</strong> 
+                        {% if post.video_file.size %}
+                            {{ post.video_file.size|filesizeformat }}
+                        {% else %}
+                            Unknown
+                        {% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-600">No posts uploaded yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow border">
+        <h2 class="text-2xl font-bold mb-4">Test Upload Form</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-bold mb-2">Title</label>
+                    <input type="text" name="title" required class="w-full p-2 border rounded" value="Test Post">
+                </div>
+                <div>
+                    <label class="block font-bold mb-2">Type</label>
+                    <select name="content_type" class="w-full p-2 border rounded">
+                        <option value="VIDEO">Video</option>
+                        <option value="IMAGE">Photo</option>
+                        <option value="BLOG">Blog</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold mb-2">Video File</label>
+                    <input type="file" name="video_file" accept="video/*" class="w-full">
+                </div>
+                <div>
+                    <label class="block font-bold mb-2">Thumbnail</label>
+                    <input type="file" name="thumbnail" accept="image/*" class="w-full">
+                </div>
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded font-bold">Upload Test</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

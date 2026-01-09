@@ -1,0 +1,2 @@
+{% if user.is_authenticated %}
+    {% if user == post.author or user.is_staff %}

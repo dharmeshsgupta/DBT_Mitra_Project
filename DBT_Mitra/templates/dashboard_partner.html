@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex flex-col gap-10 py-10 px-4">
+    <div class="flex justify-between items-center">
+        <div class="flex flex-col">
+            <h1 class="text-3xl font-bold">Sahayak Dashboard</h1>
+            <p class="text-neutral-gray dark:text-neutral-gray-light">Welcome, {{ user.first_name|default:user.username }}!</p>
+        </div>
+        <a href="{% url 'logout' %}" class="text-sm font-medium text-neutral-gray hover:text-accent-red dark:text-neutral-gray-light dark:hover:text-accent-red">Logout</a>
+    </div>
+
+    <!-- Grid for Dashboard Widgets -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Column 1: Assisted Check Tool -->
+        <div class="lg:col-span-2 flex flex-col gap-6 p-6 rounded-xl shadow-lg border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+            <h2 class="text-xl font-bold">Assisted Beneficiary Check</h2>
+            <p class="text-sm text-neutral-gray dark:text-neutral-gray-light">
+                Use this tool to help a citizen check their DBT status. You must have their permission and they must be present to provide the OTP.
+            </p>
+            <form method="post" action="#" class="flex flex-col sm:flex-row gap-4">
+                {% csrf_token %}
+                <div class="relative flex-grow">
+                    <input class="w-full h-12 px-4 pl-12 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="Enter Beneficiary's Aadhaar" type="text" name="aadhaar_check" />
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray">badge</span>
+                </div>
+                <button type="submit" class="flex-shrink-0 flex items-center justify-center min-w-[84px] h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-primary/90">
+                    <span class="truncate">Check Status</span>
+                </button>
+            </form>
+            
+            <!-- Result of the check would appear here -->
+            <!-- 
+            <div class="mt-4 p-4 rounded-lg bg-accent-green/10 text-accent-green">
+                Success: User 'XXXX-5678' is linked to Bank of Baroda.
+            </div> 
+            -->
+        </div>
+
+        <!-- Column 2: Stats & Resources -->
+        <div class="flex flex-col gap-6">
+            <!-- Stats -->
+            <div class="flex flex-col gap-4 p-6 rounded-xl border border-neutral-gray-light/50 dark:border-neutral-gray/50 bg-white dark:bg-background-dark/50">
+                <h3 class="font-bold">My Impact</h3>
+                <!-- These numbers {{...}} would be passed from your view -->
+                <div class="flex gap-4">
+                    <div class="flex-1 text-center p-4 bg-primary/10 rounded-lg">
+                        <p class="text-3xl font-bold text-primary">{{ assisted_count_today|default:0 }}</p>
+                        <p class="text-xs font-medium">Assisted Today</p>
+                    </div>
+                    <div class="flex-1 text-center p-4 bg-primary/10 rounded-lg">
+                        <p class="text-3xl font-bold text-primary">{{ assisted_count_total|default:0 }}</p>
+                        <p class="text-xs font-medium">Assisted Total</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resources -->
+            <div class="flex flex-col gap-4 p-6 rounded-xl border border-neutral-gray-light/50 dark:border-neutral-gray/50 bg-white dark:bg-background-dark/50">
+                <h3 class="font-bold">Promotional Resources</h3>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-neutral-gray/10 dark:hover:bg-neutral-gray/20">
+                    <span class="material-symbols-outlined text-primary">description</span>
+                    <span class="text-sm font-medium">Download Info Poster (PDF)</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-neutral-gray/10 dark:hover:bg-neutral-gray/20">
+                    <span class="material-symbols-outlined text-primary">video_library</span>
+                    <span class="text-sm font-medium">Share Explainer Video</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</main>
+{% endblock content %}

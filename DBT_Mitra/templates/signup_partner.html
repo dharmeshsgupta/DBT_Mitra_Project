@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex flex-col items-center justify-center py-24 px-4">
+    <div class="w-full max-w-md">
+        <form method="post" action="{% url 'partner_signup' %}" class="flex flex-col gap-6 p-8 rounded-xl shadow-lg border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+            {% csrf_token %} <!-- IMPORTANT -->
+            
+            <div class="flex flex-col gap-2 text-center">
+                <h1 class="text-3xl font-bold">Partner Sign Up</h1>
+                <p class="text-neutral-gray dark:text-neutral-gray-light">Create your Sahayak account to get started.</p>
+            </div>
+
+            <!-- Display messages from views.py -->
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="text-sm text-accent-red text-center font-medium">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_first_name">first_name</label>
+                <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                       placeholder="e.g. sarpanch_rajesh" type="text" id="id_first_name" name="first_name" required />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_last_name">Last Name</label>
+                <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                       placeholder="e.g. sarpanch_rajesh" type="text" id="id_last_name" name="last_name" required />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_email">Email</label>
+                <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                       placeholder="Enter your email" type="email" id="id_email" name="email" required />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_phone_number">
+                <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                       placeholder="Enter your phone number" type="text" id="id_phone_number" name="phone_number" required />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_username">Username</label>
+                <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                       placeholder="e.g. sarpanch_rajesh" type="text" id="id_username" name="username" required />
+            </div>
+            
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_password">Password</label>
+                <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                       placeholder="Create a password" type="password" id="id_password" name="password" required />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_confirm_password">Confirm Password</label>
+                <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                       placeholder="Confirm your password" type="password" id="id_confirm_password" name="confirm_password" required />
+            </div>
+
+            <button type="submit" class="flex items-center justify-center min-w-[84px] h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-primary/90">
+                <span class="truncate">Create Account</span>
+            </button>
+            
+            <div class="text-center text-sm">
+                <p class="text-neutral-gray dark:text-neutral-gray-light">Already have an account? 
+                    <a href="{% url 'partner_login' %}" class="font-bold text-primary hover:underline">Login here</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock content %}

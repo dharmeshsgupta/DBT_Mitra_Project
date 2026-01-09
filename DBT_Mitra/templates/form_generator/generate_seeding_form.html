@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex flex-col gap-10 py-10 px-4">
+    <div class="flex flex-col gap-4 text-center items-center">
+        <h1 class="text-4xl font-black leading-tight tracking-tight md:text-5xl lg:text-6xl max-w-3xl">DBT Seeding Form Generator</h1>
+        <h2 class="text-base font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light max-w-2xl md:text-lg">
+            Fill in your details to generate a pre-filled NPCI Seeding Form.
+        </h2>
+    </div>
+
+    <div class="max-w-3xl mx-auto w-full">
+        <!-- **IMPORTANT:** The action URL is now namespaced -->
+        <form method="post" action="{% url 'form_generator:action_guide' %}" enctype="multipart/form-data" class="flex flex-col gap-6 p-8 rounded-xl shadow-lg border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+            {% csrf_token %}
+            
+            <p class="text-sm text-neutral-gray dark:text-neutral-gray-light">
+                This form will help you create the official "Aadhaar Seeding Consent" document. Please fill every field accurately.
+            </p>
+            
+            <!-- Grid for form fields -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Full Name -->
+                <div class="flex flex-col gap-1 md:col-span-2">
+                    <label class="text-sm font-medium" for="id_full_name">Full Name (as per Aadhaar)</label>
+                    <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="Enter your full name" type="text" id="id_full_name" name="full_name" required />
+                </div>
+                
+                <!-- Aadhaar Number -->
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium" for="id_aadhaar_no">Aadhaar Number</label>
+                    <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="12-digit number" type="text" id="id_aadhaar_no" name="aadhaar_no" value="{{ user_aadhaar }}" required />
+                </div>
+                
+                <!-- Phone Number -->
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium" for="id_phone">Phone Number</label>
+                    <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="10-digit mobile" type="tel" id="id_phone" name="phone" required />
+                </div>
+                
+                <!-- Bank Name -->
+                <div class="flex flex-col gap-1 md:col-span-2">
+                    <label class="text-sm font-medium" for="id_bank_name">Bank Name (where you want DBT)</label>
+                    <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="e.g. State Bank of India" type="text" id="id_bank_name" name="bank_name" required />
+                </div>
+                
+                <!-- Account Number -->
+                <div class="flex flex-col gap-1 md:col-span-2">
+                    <label class="text-sm font-medium" for="id_account_no">Bank Account Number</label>
+                    <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="Enter your full account number" type="text" id="id_account_no" name="account_no" required />
+                </div>
+                
+                <!-- State -->
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium" for="id_state">State</label>
+                    <select class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                            id="id_state" name="state" required>
+                        <option value="">Select your state</option>
+                        {% for state in states %}
+                            <option value="{{ state }}" {% if state == selected_state %}selected{% endif %}>{{ state }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- District -->
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium" for="id_district">District</label>
+                    <input class="w-full h-12 px-4 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="Your district name" type="text" id="id_district" name="district" required />
+                </div>
+                
+                <!-- Photo Upload -->
+                <div class="flex flex-col gap-1 md:col-span-2">
+                    <label class="text-sm font-medium" for="id_photo">Upload Passport Photo</label>
+                    <input class="w-full file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20" 
+                           type="file" id="id_photo" name="photo" accept="image/*" required />
+                    <p class="text-xs text-neutral-gray dark:text-neutral-gray-light mt-1">This will be placed on your form. Max 2MB.</p>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="mt-6 border-t border-neutral-gray-light/50 dark:border-neutral-gray/50 pt-6">
+                <button type="submit" class="w-full flex items-center justify-center min-w-[84px] h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-primary/90">
+                    <span class="material-symbols-outlined mr-2">picture_as_pdf</span>
+                    <span class="truncate">Generate & Download PDF Form</span>
+                </button>
+                <p class="text-xs text-center mt-4 text-neutral-gray dark:text-neutral-gray-light">
+                    After downloading, print the PDF, sign it, and submit it to your bank branch.
+                </p>
+            </div>
+            
+        </form>
+    </div>
+</main>
+{% endblock content %}

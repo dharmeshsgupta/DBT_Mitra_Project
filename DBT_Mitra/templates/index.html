@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- This is the <main> content from your original file -->
+<div class="flex flex-col gap-10 px-4 py-10 text-center @container animate-stagger">
+    <div class="flex flex-col gap-4 items-center">
+        <h1 class="text-4xl font-black leading-tight tracking-tight md:text-5xl lg:text-6xl max-w-3xl">Is Your Aadhaar Correctly Seeded for Government Benefits?</h1>
+        <h2 class="text-base font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light max-w-2xl md:text-lg">Many think linking is enough. Learn the difference and check your status to ensure you receive your Direct Benefit Transfers (DBT).</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto w-full animate-stagger">
+        <div class="flex flex-col gap-4 p-6 rounded-xl border border-neutral-gray-light dark:border-neutral-gray bg-white dark:bg-background-dark/50 text-left card-hover">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center size-10 rounded-full bg-accent-red/10 text-accent-red">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </div>
+                <p class="text-lg font-bold">Aadhaar Linking</p>
+            </div>
+            <p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">Connects Aadhaar to your bank account for identity verification.</p>
+        </div>
+        <div class="flex flex-col gap-4 p-6 rounded-xl border border-accent-green bg-accent-green/5 dark:bg-accent-green/10 text-left card-hover">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center size-10 rounded-full bg-accent-green/10 text-accent-green">
+                    <span class="material-symbols-outlined text-2xl">check</span>
+                </div>
+                <p class="text-lg font-bold">Aadhaar Seeding</p>
+            </div>
+            <p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">Appoints this account to receive all government benefits (DBT). <strong class="text-text-light dark:text-text-dark">This is what matters.</strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- This section is now a Call to Action linking to the login page -->
+<div class="flex flex-col gap-8 px-4 -mt-16 md:-mt-24 animate-slide-up">
+    <div class="max-w-4xl mx-auto w-full p-8 rounded-xl shadow-lg border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50 backdrop-blur-sm card-hover">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="flex flex-col gap-2 text-center md:text-left">
+                <h2 class="text-2xl font-bold leading-tight tracking-tight md:text-3xl">Check Your DBT Status</h2>
+                <p class="text-base font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">Log in securely to instantly check which bank account is seeded to receive your government benefits.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="{% url 'login' %}" class="flex-grow flex items-center justify-center min-w-[84px] h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-primary/90">
+                    <span class="truncate">Login to Check Now</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="flex flex-col gap-10 px-4 py-10 animate-stagger">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center animate-stagger">
+        <div class="flex flex-col gap-4 text-center md:text-left">
+            <span class="text-primary font-bold">NEED TO UPDATE?</span>
+            <h2 class="text-3xl font-bold leading-tight tracking-tight md:text-4xl">Generate the Correct DBT Form</h2>
+            <p class="text-base font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light max-w-xl">If your status is incorrect or not updated, you'll need to submit a form to your bank. We help you generate the right one based on your location.</p>
+        </div>
+        <!-- Redirects to the form generator and preserves selected state via GET -->
+        <form class="flex flex-col gap-4 p-6 rounded-xl border border-neutral-gray-light/50 dark:border-neutral-gray/50 bg-white dark:bg-background-dark/50 card-hover" method="GET" action="{% url 'form_generator:action_guide' %}">
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="state-select">Select Your State/UT</label>
+                <div class="relative">
+                    <select class="w-full h-12 pl-4 pr-10 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary appearance-none" id="state-select" name="state">
+                        <option>Andhra Pradesh</option>
+                        <option>Arunachal Pradesh</option>
+                        <option>Assam</option>
+                        <option>Bihar</option>
+                        <option>Chhattisgarh</option>
+                        <option>Goa</option>
+                        <option>Gujarat</option>
+                        <option>Haryana</option>
+                        <option>Uttar Pradesh</option>
+                        <option>Madhya Pradesh</option>
+                        <option>Uttarakhand</option>
+                        <option>Himachal Pradesh</option>
+                        <option>Jammu and Kashmir</option>
+                        <option>Jharkhand</option>
+                        <!-- Add all states -->
+                    </select>
+                    <span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-gray">expand_more</span>
+                </div>
+            </div>
+            <button type="submit" class="flex self-start min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+                <span class="truncate" >Generate &amp; Download Form</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="flex flex-col gap-10 px-4 py-10 @container animate-stagger">
+    <div class="flex flex-col gap-4 text-center items-center animate-stagger">
+        <h1 class="text-3xl font-bold leading-tight tracking-tight md:text-4xl max-w-2xl">Why This Matters</h1>
+        <p class="text-base font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light max-w-2xl">Ensure your government benefits and subsidies are credited to the right bank account without any delays.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger">
+        <!-- "Why This Matters" cards from your file -->
+        <div class="flex flex-1 gap-4 rounded-xl border border-neutral-gray-light/50 dark:border-neutral-gray/50 bg-white dark:bg-background-dark/50 p-6 flex-col text-center items-center card-hover">
+            <div class="text-primary text-3xl"><span class="material-symbols-outlined !text-4xl">shield_person</span></div>
+            <div class="flex flex-col gap-1"><h2 class="text-lg font-bold leading-tight">Uninterrupted Subsidies</h2><p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">Receive all your entitled subsidies without any interruption.</p></div>
+        </div>
+        <div class="flex flex-1 gap-4 rounded-xl border border-neutral-gray-light/50 dark:border-neutral-gray/50 bg-white dark:bg-background-dark/50 p-6 flex-col text-center items-center card-hover">
+            <div class="text-primary text-3xl"><span class="material-symbols-outlined !text-4xl">schedule</span></div>
+            <div class="flex flex-col gap-1"><h2 class="text-lg font-bold leading-tight">Timely Payments</h2><p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">Get your payments credited on time, every time.</p></div>
+        </div>
+        <div class="flex flex-1 gap-4 rounded-xl border border-neutral-gray-light/50 dark:border-neutral-gray/50 bg-white dark:bg-background-dark/50 p-6 flex-col text-center items-center card-hover">
+            <div class="text-primary text-3xl"><span class="material-symbols-outlined !text-4xl">account_balance</span></div>
+            <div class="flex flex-col gap-1"><h2 class="text-lg font-bold leading-tight">Single Point of Credit</h2><p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">All government benefits are consolidated into one designated account.</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="flex flex-col gap-10 px-4 py-10 animate-stagger">
+    <div class="flex flex-col gap-4 text-center items-center">
+        <h2 class="text-3xl font-bold leading-tight tracking-tight md:text-4xl">How It Works</h2>
+        <p class="text-base font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light max-w-2xl">A simple 3-step process to check your Aadhaar seeding status.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center animate-stagger">
+        <!-- "How It Works" steps from your file -->
+        <div class="flex flex-col items-center gap-4">
+            <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary text-2xl font-bold">1</div>
+            <h3 class="text-lg font-bold">Login Securely</h3>
+            <p class="text-sm text-neutral-gray dark:text-neutral-gray-light">Use your Aadhaar number and OTP to log in to our secure portal.</p>
+        </div>
+        <div class="flex flex-col items-center gap-4">
+            <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary text-2xl font-bold">2</div>
+            <h3 class="text-lg font-bold">We Check Your Status</h3>
+            <p class="text-sm text-neutral-gray dark:text-neutral-gray-light">Our system connects with the NPCI database to fetch your current seeding status.</p>
+        </div>
+        <div class="flex flex-col items-center gap-4">
+            <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary text-2xl font-bold">3</div>
+            <h3 class="text-lg font-bold">Get Instant Results</h3>
+            <p class="text-sm text-neutral-gray dark:text-neutral-gray-light">View a clear and simple report of which bank account is seeded for DBT.</p>
+        </div>
+    </div>
+</div>
+{% endblock content %}

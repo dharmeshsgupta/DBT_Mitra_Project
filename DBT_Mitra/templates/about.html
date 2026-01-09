@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex flex-col gap-10 py-10 px-4">
+    <div class="flex flex-col gap-4 text-center items-center">
+        <h1 class="text-4xl font-black leading-tight tracking-tight md:text-5xl lg:text-6xl max-w-3xl">Our Mission</h1>
+        <h2 class="text-base font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light max-w-2xl md:text-lg">
+            Project Aadhaar-DBT Mitra is a conceptual project designed to bridge the critical "last-mile" gap in India's Digital Public Infrastructure.
+        </h2>
+    </div>
+
+    <div class="max-w-4xl mx-auto w-full p-8 rounded-xl shadow-lg border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+        <div class="flex flex-col gap-6 text-neutral-gray dark:text-neutral-gray-light">
+            <p class="text-lg">
+                We aim to solve a simple but critical problem: the confusion between a bank account that is merely **"Aadhaar-Linked"** (for e-KYC) and one that is **"Aadhaar-Seeded"** in the NPCI mapper (for receiving DBT payments).
+            </p>
+            <p>
+                Millions of rupees in scholarships and benefits are delayed or fail to be credited because of this gap in understanding. Our goal is to empower beneficiaries and rural promoters (Sahayaks) with a clear, simple, and accessible tool to:
+            </p>
+            <ul class="list-disc list-inside space-y-2">
+                <li>Instantly check the *correct* DBT-Seeded account status.</li>
+                <li>Provide clear, actionable steps to fix issues.</li>
+                <li>Educate citizens on how the DBT system works.</li>
+                <li>Equip community leaders (Sahayaks) with tools to assist others.</li>
+            </ul>
+            <p class="text-sm italic text-center mt-4">
+                This website is a demonstration of this phygital (physical + digital) ecosystem.
+            </p>
+        </div>
+    </div>
+</main>
+{% endblock content %}

@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+
+<div class="flex flex-col gap-8 py-10 px-4 min-h-screen animate-stagger">
+    <div class="flex flex-col gap-3 text-center items-center animate-slide-down">
+        <h1 class="text-4xl font-black leading-tight tracking-tight md:text-5xl">Help & Support</h1>
+        <p class="text-neutral-gray dark:text-neutral-gray-light max-w-2xl text-base md:text-lg">
+            Chat with our AI to search your data or get instant support.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl mx-auto w-full animate-stagger">
+
+        <div class="lg:col-span-8 flex flex-col rounded-2xl shadow-lg bg-white dark:bg-background-dark/50 overflow-hidden border border-neutral-gray-light/50 dark:border-neutral-gray/50 h-[600px] card-hover animate-slide-left">
+            
+            <div class="flex items-center justify-between p-4 border-b border-neutral-gray-light/50 dark:border-neutral-gray/50 bg-white dark:bg-background-dark/50">
+                <div class="flex items-center gap-3">
+                    <div class="bg-primary/10 dark:bg-primary/20 p-2 rounded-lg text-primary">
+                        <span class="material-symbols-outlined">smart_toy</span>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-text-light dark:text-text-dark">AI Assistant</h2>
+                        <div class="flex items-center gap-1.5">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-green/60 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-green"></span>
+                            </span>
+                            <span class="text-xs text-neutral-gray dark:text-neutral-gray-light">Online & Saving History</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="chat-clear" type="button" class="text-xs font-medium text-neutral-gray hover:text-accent-red dark:text-neutral-gray-light transition-colors flex items-center gap-1 px-3 py-1.5 rounded-md hover:bg-neutral-gray/10 dark:hover:bg-neutral-gray/20">
+                    <span class="material-symbols-outlined text-sm">delete_sweep</span> Clear Chat
+                </button>
+            </div>
+
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-6 scroll-smooth bg-background-light/50 dark:bg-background-dark/50">
+                <div id="history-loading" class="flex flex-col gap-4 animate-pulse">
+                     <div class="flex items-start gap-3">
+                        <div class="size-8 rounded-full bg-neutral-gray-light/50 dark:bg-neutral-gray/50"></div>
+                        <div class="h-10 w-2/3 bg-neutral-gray-light/50 dark:bg-neutral-gray/50 rounded-lg"></div>
+                     </div>
+                     <div class="flex items-start gap-3 justify-end">
+                        <div class="h-10 w-1/2 bg-neutral-gray-light/50 dark:bg-neutral-gray/50 rounded-lg"></div>
+                     </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white dark:bg-background-dark/50 border-t border-neutral-gray-light/50 dark:border-neutral-gray/50">
+                <form id="chat-form" class="relative flex items-end gap-2 p-2 rounded-xl border border-neutral-gray-light dark:border-neutral-gray/50 bg-background-light dark:bg-background-dark focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all shadow-sm">
+                    {% csrf_token %}
+                    
+                    <textarea 
+                        id="chat-input" 
+                        name="message" 
+                        rows="1"
+                        class="w-full max-h-32 py-3 px-3 bg-transparent border-0 focus:ring-0 text-text-light dark:text-text-dark placeholder-neutral-gray/60 resize-none leading-relaxed" 
+                        placeholder="Ask me anything..." 
+                        autocomplete="off"></textarea>
+                    
+                    <button id="chat-submit" type="submit" class="mb-1 flex-shrink-0 flex items-center justify-center size-10 bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm">
+                        <span class="material-symbols-outlined text-[20px]">send</span>
+                    </button>
+                </form>
+                <div class="text-center mt-2">
+                     <p class="text-[10px] text-neutral-gray/60 dark:text-neutral-gray-light/60">
+                        AI can make mistakes. Please verify important information.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-6 animate-slide-right">
+            <div class="p-6 rounded-2xl bg-white dark:bg-background-dark/50 border border-neutral-gray-light/50 dark:border-neutral-gray/50 shadow-lg card-hover">
+                <h3 class="font-bold text-lg mb-4 text-text-light dark:text-text-dark">Need Human Support?</h3>
+                <div class="flex flex-col gap-2">
+                    <a href="tel:+910000000000" class="flex items-center gap-3 p-3 rounded-xl hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors group">
+                        <div class="bg-primary/10 dark:bg-primary/20 p-2 rounded-lg text-primary group-hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-lg">call</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-neutral-gray dark:text-neutral-gray-light">Phone Support</span>
+                            <span class="text-sm font-semibold text-text-light dark:text-text-dark">+91 (000) 000-0000</span>
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:support@example.com" class="flex items-center gap-3 p-3 rounded-xl hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors group">
+                        <div class="bg-accent-green/10 dark:bg-accent-green/20 p-2 rounded-lg text-accent-green group-hover:bg-accent-green/20 transition-colors">
+                            <span class="material-symbols-outlined text-lg">mail</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-neutral-gray dark:text-neutral-gray-light">Email Us</span>
+                            <span class="text-sm font-semibold text-text-light dark:text-text-dark">support@dbtmitra.demo</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-primary to-primary/70 text-white shadow-lg card-hover">
+                <h3 class="font-bold text-lg mb-2">Partner Portal</h3>
+                <p class="text-primary/90 text-sm mb-4">Are you a registered officer or VLE? Access your dashboard here.</p>
+                <a href="{% url 'partner_login' %}" class="inline-flex items-center justify-center w-full py-3 px-4 bg-white/10 backdrop-blur-sm hover:bg-white/20 border border-white/20 rounded-xl font-semibold transition-all">
+                    Login to Dashboard
+                </a>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatSubmit = document.getElementById('chat-submit');
+        const historyLoading = document.getElementById('history-loading');
+        
+        // Get CSRF token safely
+        const csrfTokenElement = document.querySelector('[name=csrfmiddlewaretoken]');
+        const csrfToken = csrfTokenElement ? csrfTokenElement.value : '';
+        
+        if (!csrfToken) {
+            console.warn('Warning: CSRF token not found. This may cause POST requests to fail.');
+        }
+
+        // --- Auto-resize Textarea ---
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+            // Enable/Disable button based on input
+            if(this.value.trim() === '') {
+                chatSubmit.disabled = true;
+                chatSubmit.classList.add('opacity-50');
+            } else {
+                chatSubmit.disabled = false;
+                chatSubmit.classList.remove('opacity-50');
+            }
+        });
+
+        // Initialize button state
+        chatSubmit.disabled = true;
+        chatSubmit.classList.add('opacity-50');
+
+        // --- 1. RENDER MESSAGE ---
+        function appendMessage(role, text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex w-full ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+
+            // Parse Markdown safely
+            // DOMPurify prevents XSS, Marked converts **bold** to <b>bold</b> etc.
+            const rawHtml = DOMPurify.sanitize(marked.parse(text));
+
+            const contentHtml = `
+                <div class="flex max-w-[85%] md:max-w-[75%] gap-3 ${role === 'user' ? 'flex-row-reverse' : 'flex-row'}">
+                    
+                    <div class="flex-shrink-0 size-8 rounded-full flex items-center justify-center ${role === 'user' ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300'}">
+                        <span class="material-symbols-outlined text-sm">
+                            ${role === 'user' ? 'person' : 'smart_toy'}
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col gap-1 ${role === 'user' ? 'items-end' : 'items-start'}">
+                        <div class="px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm overflow-hidden prose dark:prose-invert prose-p:my-0 prose-ul:my-1
+                            ${role === 'user' 
+                                ? 'bg-indigo-600 text-white rounded-tr-none' 
+                                : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-tl-none'}">
+                            ${rawHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            wrapper.innerHTML = contentHtml;
+            chatMessages.appendChild(wrapper);
+            
+            // Smooth scroll to bottom
+            setTimeout(() => {
+                chatMessages.scrollTo({ top: chatMessages.scrollHeight, behavior: 'smooth' });
+            }, 100);
+        }
+
+        // --- 2. LOADING STATE ---
+        function setLoading(isLoading) {
+            if (isLoading) {
+                chatSubmit.disabled = true;
+                chatInput.disabled = true;
+                // Add a "Thinking" bubble
+                const thinkingDiv = document.createElement('div');
+                thinkingDiv.id = "thinking-bubble";
+                thinkingDiv.className = "flex w-full justify-start animate-pulse";
+                thinkingDiv.innerHTML = `
+                    <div class="flex max-w-[75%] gap-3">
+                        <div class="flex-shrink-0 size-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-sm text-gray-500">smart_toy</span>
+                        </div>
+                        <div class="px-4 py-3 rounded-2xl rounded-tl-none bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                            <div class="flex gap-1">
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(thinkingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } else {
+                chatSubmit.disabled = false;
+                chatInput.disabled = false;
+                chatInput.focus();
+                const thinkingBubble = document.getElementById('thinking-bubble');
+                if(thinkingBubble) thinkingBubble.remove();
+            }
+        }
+
+        // Capture any search query in the URL (e.g. from Knowledge Hub) and show it as context
+        const params = new URLSearchParams(window.location.search);
+        const searchQuery = params.get('q');
+        if (searchQuery) {
+            // Briefly inform the user the assistant knows their search context
+            setTimeout(() => appendMessage('model', `I see you searched for "${searchQuery}". Ask me about these results or paste content to discuss.`), 200);
+            chatInput.placeholder = `Ask about "${searchQuery}"`;
+        }
+
+        // --- 3. LOAD HISTORY ---
+        async function loadChatHistory() {
+            try {
+                const response = await fetch("{% url 'chat_api' %}", { headers: { 'Accept': 'application/json' } });
+                console.log('chat GET status', response.status);
+                
+                if (historyLoading) historyLoading.remove();
+
+                if (response.status === 403) {
+                    appendMessage('model', "Please **log in** to access your personal chat history.");
+                    setLoading(true); // Lock input
+                    return;
+                }
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Chat history error:', response.status, errorText);
+                    throw new Error(`Failed to load history: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('Chat history loaded:', data);
+                
+                if (data.history && data.history.length > 0) {
+                    data.history.forEach(msg => appendMessage(msg.role, msg.text));
+                } else {
+                    appendMessage('model', "Hello! I am your personal AI assistant. \n\nI can help you search your data or answer questions. How can I help?");
+                }
+            } catch (error) {
+                if (historyLoading) historyLoading.remove();
+                console.error('loadChatHistory error:', error);
+                appendMessage('model', `**Error loading history:** ${error.message}`);
+            }
+        }
+
+        // --- 4. SUBMIT HANDLER ---
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userInput = chatInput.value.trim();
+            if (!userInput) return;
+
+            appendMessage('user', userInput);
+            chatInput.value = "";
+            chatInput.style.height = "auto"; // Reset height
+            setLoading(true);
+
+            try {
+                console.log('Sending chat message:', userInput);
+                console.log('CSRF Token:', csrfToken ? 'Present' : 'Missing');
+                
+                const response = await fetch("{% url 'chat_api' %}", {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json', 
+                        'X-CSRFToken': csrfToken,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ 'message': userInput, 'search_query': searchQuery })
+                });
+
+                console.log('chat POST status:', response.status);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Chat API error:', response.status, errorText);
+                    try {
+                        const data = JSON.parse(errorText);
+                        const errMsg = data.error || data.details || 'Server Error';
+                        appendMessage('model', `**Error (${response.status}):** ${errMsg}`);
+                    } catch {
+                        appendMessage('model', `**Server Error (${response.status}):** Please check your API key and try again.`);
+                    }
+                } else {
+                    const data = await response.json();
+                    console.log('chat POST response:', data);
+                    appendMessage(data.role || 'model', data.text || data.answer || JSON.stringify(data));
+                }
+
+            } catch (error) {
+                console.error('chat submit error:', error);
+                appendMessage('model', `**Error:** ${error.message || 'Could not reach the server. Please try again.'}`);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Handle Enter key (Shift+Enter for new line)
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                chatForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Clear Chat
+        document.getElementById('chat-clear').addEventListener('click', async () => {
+            if(!confirm("Are you sure you want to delete this conversation?")) return;
+            
+            try {
+                await fetch("{% url 'chat_clear_api' %}", { method: 'POST', headers: { 'X-CSRFToken': csrfToken } });
+                chatMessages.innerHTML = '';
+                appendMessage('model', "Conversation cleared.");
+            } catch(e) { console.error(e); }
+        });
+
+        // Init
+        loadChatHistory();
+    });
+</script>
+{% endblock scripts %}

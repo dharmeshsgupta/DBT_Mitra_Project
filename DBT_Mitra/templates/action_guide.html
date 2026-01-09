@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex flex-col gap-10 py-10 px-4">
+    <div class="flex justify-between items-center">
+        <h1 class="text-4xl font-black leading-tight tracking-tight md:text-5xl max-w-3xl">How to Fix Your DBT Account</h1>
+        <a href="{% url 'user_dashboard' %}" class="text-sm font-medium text-primary hover:underline">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="max-w-4xl mx-auto w-full flex flex-col gap-8">
+        
+        <p class="text-lg text-neutral-gray dark:text-neutral-gray-light">
+            Don't worry, this is a common problem and is easy to fix. Your account is **"Linked"** but not **"Seeded"**.
+            Follow these 3 simple steps.
+        </p>
+
+        <!-- Step 1 -->
+        <div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+            <div class="flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 text-primary text-4xl font-bold flex-shrink-0">1</div>
+            <div class="flex flex-col gap-2">
+                <h2 class="text-2xl font-bold">Download the Form</h2>
+                <p class="text-neutral-gray dark:text-neutral-gray-light">Download the official "NPCI Aadhaar Seeding Consent Form". You will need to print this and fill it out.</p>
+                <a href="#" class="flex-shrink-0 flex items-center justify-center min-w-[84px] h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-primary/90 max-w-xs mt-2">
+                    <span class="material-symbols-outlined mr-2">download</span>
+                    <span class="truncate">Download Seeding Form</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+            <div class="flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 text-primary text-4xl font-bold flex-shrink-0">2</div>
+            <div class="flex flex-col gap-2">
+                <h2 class="text-2xl font-bold">Visit Your Bank Branch</h2>
+                <p class="text-neutral-gray dark:text-neutral-gray-light">Take the filled-out form and a copy of your Aadhaar card to the bank branch you want to receive money in. Go to the counter and tell them you want to **"Seed my Aadhaar for DBT on the NPCI mapper"**.
+                </p>
+                <p class="text-sm font-bold">Do not just say "link my Aadhaar". Use the word "Seed".</p>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+            <div class="flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 text-primary text-4xl font-bold flex-shrink-0">3</div>
+            <div class="flex flex-col gap-2">
+                <h2 class="text-2xl font-bold">Wait 48 Hours & Re-check</h2>
+                <p class="text-neutral-gray dark:text-neutral-gray-light">It can take the bank 1-2 business days to update the central system. After 48 hours, log back into this website and check your status again. It should turn green!</p>
+                <a href="{% url 'user_dashboard' %}" class="flex-shrink-0 flex items-center justify-center min-w-[84px] h-12 px-6 bg-neutral-gray/80 text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-neutral-gray/100 max-w-xs mt-2">
+                    <span class="truncate">Re-Check My Status</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</main>
+{% endblock content %}

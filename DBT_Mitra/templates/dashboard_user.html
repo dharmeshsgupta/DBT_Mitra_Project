@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex flex-col gap-10 py-10 px-4">
+    <div class="flex justify-between items-center">
+        <h1 class="text-3xl font-bold">My DBT Status</h1>
+        <a href="{% url 'logout' %}" class="text-sm font-medium text-neutral-gray hover:text-accent-red dark:text-neutral-gray-light dark:hover:text-accent-red">Logout</a>
+    </div>
+
+    {# --- 1. SUCCESS: Account is Seeded (Even Sum) --- #}
+    {% if is_seeded %}
+        <div class="flex flex-col gap-4 p-6 rounded-xl border border-accent-green bg-accent-green/5 dark:bg-accent-green/10 text-left">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center size-12 rounded-full bg-accent-green/10 text-accent-green">
+                    <span class="material-symbols-outlined !text-4xl">check_circle</span>
+                </div>
+                <div class="flex flex-col">
+                    <p class="text-lg font-bold text-accent-green">Your Account is Seeded!</p>
+                    <p class="text-2xl font-bold text-text-light dark:text-text-dark">{{ bank_name }}</p>
+                    <p class="text-base font-medium text-neutral-gray dark:text-neutral-gray-light">Account: {{ account_no }}</p>
+                </div>
+            </div>
+            <p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">
+                Congratulations! Your Aadhaar is successfully seeded to the bank account listed above. All your DBT payments will be credited here. No further action is needed.
+            </p>
+        </div>
+
+    {# --- 2. ERROR: Number Missing (< 14 Digits) --- #}
+    {% elif message == "Number missing" %}
+        <div class="flex flex-col gap-4 p-6 rounded-xl border border-amber-500 bg-amber-500/5 dark:bg-amber-500/10 text-left">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center size-12 rounded-full bg-amber-500/10 text-amber-600">
+                    <span class="material-symbols-outlined !text-4xl">warning</span>
+                </div>
+                <div class="flex flex-col">
+                    <p class="text-lg font-bold text-amber-600">Invalid User ID</p>
+                    <p class="text-2xl font-bold text-text-light dark:text-text-dark">Number Missing</p>
+                </div>
+            </div>
+            <p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">
+                The User ID provided is too short (less than 14 digits). Please check your credentials and try again.
+            </p>
+        </div>
+
+    {# --- 3. ERROR: Extra Number (> 14 Digits) --- #}
+    {% elif message == "Extra" %}
+        <div class="flex flex-col gap-4 p-6 rounded-xl border border-amber-500 bg-amber-500/5 dark:bg-amber-500/10 text-left">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center size-12 rounded-full bg-amber-500/10 text-amber-600">
+                    <span class="material-symbols-outlined !text-4xl">error_outline</span>
+                </div>
+                <div class="flex flex-col">
+                    <p class="text-lg font-bold text-amber-600">Invalid User ID</p>
+                    <p class="text-2xl font-bold text-text-light dark:text-text-dark">Extra Digits Detected</p>
+                </div>
+            </div>
+            <p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">
+                The User ID provided is too long (more than 14 digits). Please check your credentials and try again.
+            </p>
+        </div>
+
+    {# --- 4. FAILURE: Not Seeded (Odd Sum) --- #}
+    {% else %}
+        <div class="flex flex-col gap-4 p-6 rounded-xl border border-accent-red bg-accent-red/5 dark:bg-accent-red/10 text-left">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center size-12 rounded-full bg-accent-red/10 text-accent-red">
+                    <span class="material-symbols-outlined !text-4xl">cancel</span>
+                </div>
+                <div class="flex flex-col">
+                    <p class="text-lg font-bold text-accent-red">Action Required: Account Not Seeded</p>
+                    <p class="text-2xl font-bold text-text-light dark:text-text-dark">No DBT Account Found</p>
+                </div>
+            </div>
+            <p class="text-sm font-normal leading-normal text-neutral-gray dark:text-neutral-gray-light">
+                {{ message|default:"Our system could not find a bank account seeded for DBT payments. This is different from 'linking'." }}
+            </p>
+            <div class="mt-4">
+                <a href="{% url 'form_generator:action_guide' %}" class="flex-shrink-0 flex items-center justify-center min-w-[84px] h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-primary/90 max-w-xs">
+                    <span class="truncate">How to Fix This (Action Guide)</span>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+</main>
+{% endblock content %}

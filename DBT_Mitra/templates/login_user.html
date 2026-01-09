@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex flex-col items-center justify-center py-24 px-4">
+    <div class="w-full max-w-md">
+        <!-- Add method='post' and the correct action URL -->
+        <form method="post" action="{% url 'login' %}" class="flex flex-col gap-6 p-8 rounded-xl shadow-lg border border-neutral-gray-light/50 bg-white dark:bg-background-dark/70 dark:border-neutral-gray/50">
+            <!-- IMPORTANT: Add CSRF Token for security -->
+            {% csrf_token %}
+            
+            <div class="flex flex-col gap-2 text-center">
+                <h1 class="text-3xl font-bold">Beneficiary Login</h1>
+                <p class="text-neutral-gray dark:text-neutral-gray-light">Check your DBT-Seeded account status.</p>
+            </div>
+
+            <!-- Display form errors if any -->
+            {% if form.errors %}
+                <p class="text-sm text-accent-red text-center">Your Aadhaar number or OTP was incorrect. Please try again.</p>
+            {% endif %}
+            
+            <!-- Display messages from views.py -->
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="text-sm text-accent-red text-center">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-medium" for="id_username">Aadhaar Number</label>
+                <div class="relative">
+                    <input class="w-full h-12 px-4 pl-12 rounded-lg border border-neutral-gray-light dark:border-neutral-gray bg-background-light dark:bg-background-dark focus:ring-2 focus:ring-primary focus:border-primary" 
+                           placeholder="Enter 12-Digit Aadhaar" type="text" id="id_username" name="username" required />
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray">badge</span>
+                </div>
+            </div>
+
+            <button type="submit" class="flex items-center justify-center min-w-[84px] h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] rounded-lg hover:bg-primary/90">
+                <span class="truncate">Get OTP</span>
+            </button>
+            
+            <div class="text-center text-sm">
+                <p class="text-neutral-gray dark:text-neutral-gray-light">Are you a Partner or Sahayak? 
+                    <a href="{% url 'partner_login' %}" class="font-bold text-primary hover:underline">Login here</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock content %}

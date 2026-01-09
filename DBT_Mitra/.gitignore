@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+venv/
+env/
+BEFORE_AFTER_COMPARISON.md
+CHATBOT_FIX_GUIDE.md
+CHATBOT_SOLUTION.md
+check_media.py
+CODE_CHANGES_SUMMARY.md
+COMPLETE_SOLUTION.md
+db.sqlite3 FIXES_SUMMARY.md
+FIXES_SUMMARY_v2.md
+form_test_output.txt
+IMPLEMENTATION_REFERENCE.md
+QUICK_FIX_GUIDE.md
+QUICK_REFERENCE.md
+test_chatbot_complete.py
+test_form_upload.py
+test_form_upload_valid.py
+test_gemini_api.py
+test_orm_upload.py
+test_upload.py
+test_upload_direct.py
+VIDEO_UPLOAD_FIX_COMPLETE.md
